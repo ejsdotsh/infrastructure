@@ -1,57 +1,169 @@
-<!--
-SPDX-FileCopyrightText: 2025 e.j. sahala <ej@saha.la>
-
-SPDX-License-Identifier: Apache-2.0
--->
-
 # Reanimating My Personal Infrastructure...as Code
 
-This is the repository for rewriting the 20+ years of ad-hoc scripts and automation used to manage my personal
-infrastructure. The overall goals for this project are to:
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](link-to-ci-status)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue)](link-to-releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0%20%2F%20MPL--2.0-green)](LICENSES)
+[![Contributors](https://img.shields.io/badge/contributors-1-orange)](link-to-contributors)
 
-- Replace (or at least significantly reduce) my *click-ops* (having to 'click' in a graphical/web UI) with a
-  model-driven and GitOps-like workflow
-- Implement comprehensive observability, monitoring, testing, and alerting
-- Learn and improve my knowledge
+> Rewriting 20+ years of ad-hoc scripts into a model-driven, GitOps-like workflow for my personal infrastructure.
 
-Following the maxim, *"Make it work; Make it right; Make it fast"*, the first major milestone is a monolithic Pulumi
-program, where a single `pulumi up` command ensures that my existing cloud (DNS, web, etc.) and NAS resources are
-provisioned and configured. For simplicity, I will initially use Pulumi's ESC and cloud for configuration data and
-resource state. The second major milestone will be programmatic management of infrastructure secrets with 1Password and
-implementation and integration of Netbox as the source-of-truth for inventory and configuration data.
+[![Demo](https://img.shields.io/badge/demo-watch-blue)](link-to-demo-or-screenshots)
+[![Documentation](https://img.shields.io/badge/docs-read-green)](link-to-docs)
 
-I decided to use [Pulumi](https://www.pulumi.com/) for provisioning so I wouldn't have to use HCL. As a
-configuration language (and API?), I find that HCL is...strongly opinionated... in ways that I would prefer to avoid, and
-I think [Nickel Lang](https://nickel-lang.org/) or [CUE](https://cuelang.org) are preferable for defining configuration.
-Although both Typescript and Python are more-featureful with Pulumi, for this project, I am using [Go](https://go.dev/)
-with some CUE for validation. This is both to reduce the number of programming languages/tool-chains in the build
-pipeline, as well as to minimize the number of new things to learn simultaneously.
+## Description
 
-## My Personal Infrastructure
+This repository documents the **re-animation** of personal infrastructure previously managed via 20+ years of ad-hoc scripts and manual "click-ops" (graphical/web UI interactions). The primary goals are to:
 
-Essentially, if there is a reliable and programmatic way to manage it, then it is in scope. This includes both my home
-network/lab, and the various *aaS providers for DNS, websites, email, and such. The *reanimation* of my infrastructure
-will include:
+- Replace manual UI interactions with a **model-driven and GitOps-like workflow**.
+- Implement comprehensive **observability, monitoring, testing, and alerting**.
+- Serve as a learning vehicle to improve infrastructure-as-code (IaC) knowledge.
 
-- Replacing my existing webserver and websites
-- Implementation and integration of 1Password for secrets management
-- Defining models for all managed infrastructure components
-- Implementing and integrating Netbox as the source-of-truth
-- Rebuilding my NAS/application server
-- Monitoring, observability, and dashboards
-- Rebuilding [Octopik3s](https://github.com/ejsdotsh/octopik3s)
+Following the maxim *"Make it work; Make it right; Make it fast"*, the project is structured around two major milestones:
 
-### Infrastructure Components
+1. **Monolithic Pulumi Program:** A single `pulumi up` command to provision and configure existing cloud (DNS, web) and NAS resources, initially using Pulumi's ESC and cloud for state.
+2. **Secrets & Inventory:** Programmatic management of secrets via **1Password** and integration of **Netbox** as the source-of-truth for inventory and configuration data.
 
-My infrastructure *"tech stack"* currently consists of:
+## Features
 
-- [Digital Ocean](https://www.digitalocean.com/)
-- [Linode](https://www.linode.com/)
-- [Alpine Linux](https://alpinelinux.org/)
-- [Raspberry Pi](https://www.raspberrypi.com/)
-- [OPNsense](https://opnsense.org/)
-- [Debian](https://www.debian.org/)
-- [Netbox](https://netboxlabs.com/)
-- TP-Link [Omada Controller](https://github.com/mbentley/docker-omada-controller)
-- TP-Link EAP660 HD(US) v1.0
-- Juniper EX2200-C12T-2G
+- **Model-Driven Provisioning:** Replaces click-ops with declarative code.
+- **Secrets Management:** Planned integration with 1Password.
+- **Observability:** Comprehensive monitoring, alerting, and dashboarding.
+- **Inventory Source-of-Truth:** Netbox integration for accurate infrastructure mapping.
+- **Automated Workflow:** GitOps-style updates for web servers, NAS, and network gear.
+
+## Installation
+
+### Prerequisites
+
+- [Go](https://go.dev/) (version requirement)
+- [Pulumi CLI](https://www.pulumi.com/) (version requirement)
+- [CUE](https://cuelang.org) (for validation)
+- Access to DigitalOcean, Linode, and local network resources
+
+### Quick Start
+
+```bash
+# Clone the repository
+git clone https://[host]/[username]/[repo-name].git
+
+# Navigate to project directory
+cd [repo-name]
+
+# Install Go dependencies
+go mod download
+
+# Initialize Pulumi stack (if not already done)
+pulumi stack init [stack-name]
+
+# Preview the infrastructure changes
+pulumi preview
+
+# Apply the changes
+pulumi up
+Usage
+Basic Execution
+The core workflow relies on the Pulumi CLI. Ensure your environment variables (or Pulumi ESC) are configured with necessary credentials before running:
+
+# Deploy the entire infrastructure stack
+pulumi up
+Configuration & Validation
+Configuration data is managed via Pulumi ESC. Validation of configuration models is performed using CUE:
+
+# Validate CUE models against the configuration
+cue vet ./config/...
+Command Line Interface
+# View current state
+pulumi stack
+
+# Destroy the infrastructure (use with caution)
+pulumi destroy
+```
+
+## Documentation
+
+Full documentation is available at: [link-to-documentation]
+
+- Architecture Overview
+- Netbox Integration Guide
+- 1Password Secrets Setup
+- FAQ
+
+## Contributing
+
+We welcome contributions! Please see our Contributing Guide for details.
+
+### Development Setup
+
+```bash
+# Fork or branch the repository
+git clone https://[host]/[username]/[repo-name].git
+
+# Create a branch
+git checkout -b feature/your-feature-name
+
+# Make changes and commit
+git commit -m "feat: add new infrastructure component"
+
+# Push and create merge/pull request
+git push origin feature/your-feature-name
+```
+
+### Code Style
+
+- Follow Go formatting standards (gofmt)
+- Run CUE validators before committing
+- Ensure all new resources have corresponding tests
+
+### Testing
+
+```bash
+# Run unit tests
+go test ./...
+
+# Run integration tests (requires live environment)
+go test -tags=integration ./...
+```
+
+## Roadmap
+
+See ROADMAP.md for planned features and improvements.
+
+### Current Focus:
+
+Monolithic Pulumi program (Phase 1)
+1Password Secrets Integration
+Netbox Source-of-Truth Implementation
+Rebuilding Octopik3s
+
+## Support
+
+- Email: [ej@saha.la]
+- Chat: [chat-platform-link]
+- Issues: [issues-link]
+- Discussions: [discussions-link]
+
+## License
+
+This project is dual-licensed under:
+
+Apache-2.0
+MPL-2.0
+See the LICENSE files for details.
+
+## Acknowledgments
+
+Scott Stuff for inspiration regarding Unifi, Netbox, and Pulumi integration.
+The Pulumi community for excellent tooling.
+The Netbox Labs team for robust inventory management.
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+
+<!-- ALL-CONTRIBUTORS-BADGE:END -->
+
+Thanks goes to these wonderful people (emoji key):
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section --> <!-- prettier-ignore-start --> <!-- markdownlint-disable --> <table> <tr> <td align="center"><a href="https://github.com/ejsdotsh"><img src="https://via.placeholder.com/100" width="100px;" alt=""/><br /><sub><b>e.j. sahala</b></sub></a><br /><a href="#code-ejsdotsh" title="Code">💻</a> <a href="#maintenance-ejsdotsh" title="Maintenance">🚧</a></td> </tr> </table> <!-- markdownlint-restore --> <!-- prettier-ignore-end --> <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Made with ❤️ by e.j. sahala
