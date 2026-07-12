@@ -49,25 +49,25 @@ import "encoding/yaml"
 // #Machine defines a compute instance specification.
 // The provider field determines which cloud to provision on.
 #Machine: {
-	name:     string & !=""
+	role?:    "web"
+	name?:    string & !=""
 	provider: "linode" | "digitalocean"
 	region:   string & !=""
+	size?:    string
+	image?:   string
+	tags?: [...string]
 
 	// Linode-specific fields (required when provider is "linode").
-	type?:            string
-	privateIP?:       bool
-	diskEncryption?:  string
-	alerts?:          #LinodeAlerts
+	type?:           string
+	privateIP?:      bool
+	diskEncryption?: string
+	alerts?:         #LinodeAlerts
 	disks?: [...#Disk]
 	config?: #Config
 
-	// DigitalOcean-specific fields (required when provider is "digitalocean").
-	size?:  string
-	image?: string
-	ipv6?:  bool
-	tags?: [...string]
+	ipv6?: bool
 }
 
-_machinesRaw: string @tag(machinesFile, type=string)
+_machinesRaw:  string @tag(machinesFile, type=string)
 _machinesData: yaml.Unmarshal(_machinesRaw)
 _machinesData: [...#Machine]

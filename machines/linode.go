@@ -8,20 +8,27 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/ejsdotsh/infrastructure/src/loader"
+	"github.com/ejsdotsh/infrastructure/loader"
 
 	"github.com/pulumi/pulumi-linode/sdk/v5/go/linode"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // LinodeMachine is a component resource that groups a Linode compute instance,
-// its disks, and its configuration profile under a single logical unit.
+// the interface, firewall, and configuration data in a single reusable unit.
 type LinodeMachine struct {
 	pulumi.ResourceState
 
-	InstanceID pulumi.IDOutput          `pulumi:"instanceId"`
-	Label      pulumi.StringOutput      `pulumi:"label"`
-	IPv4       pulumi.StringArrayOutput `pulumi:"ipv4"`
+	InstanceID  pulumi.IDOutput          `pulumi:"instanceId"`
+	Label       pulumi.StringOutput      `pulumi:"label"`
+	IPv4        pulumi.StringArrayOutput `pulumi:"ipv4"`
+	IPv6        pulumi.StringOutput      `pulumi:"ipv6"`
+	HasUserData pulumi.Bool              `pulumi:"HasUserData"`
+}
+
+// sizeToType converts the given machine 'size' to the equivalent Linode 'type'.
+var sizeToType map[string]string = map[string]string{
+	"xs": "g6-nanode-1",
 }
 
 // NewLinodeMachine creates a new LinodeMachine component from a loader.Machine.
@@ -32,9 +39,14 @@ func NewLinodeMachine(ctx *pulumi.Context, name string, machine loader.Machine, 
 	}
 
 	instanceArgs := &linode.InstanceArgs{
-		Label:     pulumi.String(machine.Name),
-		Region:    pulumi.String(machine.Region),
-		Type:      pulumi.String(machine.Type),
+		Label:  pulumi.String(machine.Name),
+		Image:  pulumi.String(machine.Image),
+		Region: pulumi.String(machine.Region),
+		Type:   pulumi.String(sizeToType[machine.Size]),
+		AuthorizedKeys: pulumi.StringArray{
+			pulumi.String(machine.BuildKey),
+		},
+		// RootPass: pulumi.String(pulumi.),
 		PrivateIp: pulumi.Bool(machine.PrivateIP),
 	}
 	if machine.DiskEncryption != "" {

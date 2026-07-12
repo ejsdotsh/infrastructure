@@ -7,10 +7,10 @@ package main
 import (
 	"fmt"
 
+	udns "github.com/ejsdotsh/infrastructure/dns"
+	"github.com/ejsdotsh/infrastructure/loader"
+	"github.com/ejsdotsh/infrastructure/machines"
 	unet "github.com/ejsdotsh/infrastructure/network"
-	"github.com/ejsdotsh/infrastructure/src/dns"
-	"github.com/ejsdotsh/infrastructure/src/loader"
-	"github.com/ejsdotsh/infrastructure/src/machines"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -34,7 +34,7 @@ func main() {
 
 		// Manage DNS domains and records.
 		ctx.Log.Info("=== Managing DNS ===", nil)
-		if err := dns.ManageDomains(ctx, allDomains); err != nil {
+		if err := udns.ManageDomains(ctx, allDomains); err != nil {
 			return fmt.Errorf("managing DNS: %w", err)
 		}
 

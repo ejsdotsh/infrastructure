@@ -48,9 +48,13 @@ type Config struct {
 // Machine defines a compute instance specification.
 // The Provider field determines which cloud to provision on.
 type Machine struct {
-	Name     string `yaml:"name"`
-	Provider string `yaml:"provider"` // "linode" or "digitalocean"
-	Region   string `yaml:"region"`
+	Role     string   `yaml:"role"` // "web" is the first defined role
+	Name     string   `yaml:"name"`
+	Provider string   `yaml:"provider"` // "linode" or "digitalocean"
+	Region   string   `yaml:"region"`
+	Size     string   `yaml:"size,omitempty"`
+	Image    string   `yaml:"image,omitempty"`
+	Tags     []string `yaml:"tags,omitempty"`
 
 	// Linode-specific fields.
 	Type           string        `yaml:"type,omitempty"`
@@ -61,10 +65,7 @@ type Machine struct {
 	MachineConfig  *Config       `yaml:"config,omitempty"`
 
 	// DigitalOcean-specific fields.
-	Size  string   `yaml:"size,omitempty"`
-	Image string   `yaml:"image,omitempty"`
-	IPv6  bool     `yaml:"ipv6,omitempty"`
-	Tags  []string `yaml:"tags,omitempty"`
+	IPv6 bool `yaml:"ipv6,omitempty"`
 }
 
 // MXRecord defines an MX DNS record.

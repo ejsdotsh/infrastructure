@@ -20,10 +20,10 @@ This repository documents the **re-animation** of personal infrastructure previo
 
 Following the maxim *"Make it work; Make it right; Make it fast"*, the project is structured around two major milestones:
 
-1. **Monolithic Pulumi Program:** A single `pulumi up` command to provision and configure existing cloud (DNS, web) and NAS resources, initially using Pulumi's ESC and cloud for state.
-2. **Secrets & Inventory:** Programmatic management of secrets via **1Password** and integration of **Netbox** as the source-of-truth for inventory and configuration data.
+1. **Monolithic Pulumi Program:** A single `pulumi up` command to provision and configure existing cloud (DNS, web) and NAS resources.
+2. **Secrets & Inventory:** Programmatic management and integration of **1Password** and **Netbox**, and migration from Pulumi's ESC and cloud for state and secrets.
 
-## Features
+### Features
 
 - **Model-Driven Provisioning:** Replaces click-ops with declarative code.
 - **Secrets Management:** Planned integration with 1Password.
@@ -31,88 +31,48 @@ Following the maxim *"Make it work; Make it right; Make it fast"*, the project i
 - **Inventory Source-of-Truth:** Netbox integration for accurate infrastructure mapping.
 - **Automated Workflow:** GitOps-style updates for web servers, NAS, and network gear.
 
-## Installation
+## Tech Stack
 
-### Prerequisites
+- [Go](https://go.dev/)
+- [Pulumi CLI](https://www.pulumi.com/)
+- [CUE](https://cuelang.org)
+- [Linode](https://www.linode.com)
+- [DigitalOcean](https://www.digitalocean.com)
+- [Alpine Linux](https://alpinelinux.org/)
 
-- [Go](https://go.dev/) (version requirement)
-- [Pulumi CLI](https://www.pulumi.com/) (version requirement)
-- [CUE](https://cuelang.org) (for validation)
-- Access to DigitalOcean, Linode, and local network resources
+## Usage
 
-### Quick Start
+The core workflow currently relies on the Pulumi CLI.
 
-```bash
-# Clone the repository
-git clone https://[host]/[username]/[repo-name].git
+Deploy the entire infrastructure stack:
 
-# Navigate to project directory
-cd [repo-name]
+```sh
+pulumi up --yes
+```
 
-# Install Go dependencies
-go mod download
+Configuration data is managed via Pulumi ESC:
 
-# Initialize Pulumi stack (if not already done)
-pulumi stack init [stack-name]
+```sh
+pulumi esc edit ejsdotsh/uw/esc
+```
 
-# Preview the infrastructure changes
-pulumi preview
+Validation of configuration models is performed using CUE:
 
-# Apply the changes
-pulumi up
-Usage
-Basic Execution
-The core workflow relies on the Pulumi CLI. Ensure your environment variables (or Pulumi ESC) are configured with necessary credentials before running:
-
-# Deploy the entire infrastructure stack
-pulumi up
-Configuration & Validation
-Configuration data is managed via Pulumi ESC. Validation of configuration models is performed using CUE:
-
-# Validate CUE models against the configuration
+```sh
 cue vet ./config/...
-Command Line Interface
-# View current state
-pulumi stack
+```
 
-# Destroy the infrastructure (use with caution)
+View current state
+
+```sh
+pulumi stack
+```
+
+Destroy the infrastructure (use with caution)
+
+```sh
 pulumi destroy
 ```
-
-## Documentation
-
-Full documentation is available at: [link-to-documentation]
-
-- Architecture Overview
-- Netbox Integration Guide
-- 1Password Secrets Setup
-- FAQ
-
-## Contributing
-
-We welcome contributions! Please see our Contributing Guide for details.
-
-### Development Setup
-
-```bash
-# Fork or branch the repository
-git clone https://[host]/[username]/[repo-name].git
-
-# Create a branch
-git checkout -b feature/your-feature-name
-
-# Make changes and commit
-git commit -m "feat: add new infrastructure component"
-
-# Push and create merge/pull request
-git push origin feature/your-feature-name
-```
-
-### Code Style
-
-- Follow Go formatting standards (gofmt)
-- Run CUE validators before committing
-- Ensure all new resources have corresponding tests
 
 ### Testing
 
@@ -126,21 +86,88 @@ go test -tags=integration ./...
 
 ## Roadmap
 
-See ROADMAP.md for planned features and improvements.
+### Make it work
 
-### Current Focus:
+- [ ] A single command to deploy everything
 
-Monolithic Pulumi program (Phase 1)
-1Password Secrets Integration
-Netbox Source-of-Truth Implementation
+- [x] Everything is defined as code
+- [x] Automated bare metal provisioning
+  - [x] Controller set up (Docker)
+  - [x] OS installation (PXE boot)
+- [x] Automated cluster creation (k3s)
+- [x] Automated application deployment (ArgoCD)
+- [x] Automated DNS management
+- [x] Initialize GitOps repository on Gitea automatically
+
+- [ ] NAS applications
+  - [ ] Gitea
+  - [ ] Woodpecker
+  - [ ] Private container registry
+  - [ ] Homepage
+
 Rebuilding Octopik3s
 
-## Support
+### Make it right
 
-- Email: [ej@saha.la]
-- Chat: [chat-platform-link]
-- Issues: [issues-link]
-- Discussions: [discussions-link]
+1Password Secrets Integration
+Netbox Source-of-Truth Implementation
+
+- [ ] NAS applications
+  - [ ] Kanidm
+  - [ ] 1Password server
+
+- [x] SSO
+  - [x] Automated certificate management
+  - [x] Declarative secret management
+  - [ ] Replace all default passwords with randomly generated ones
+  - [x] Expose services to the internet securely with Cloudflare Tunnel
+- [ ] Automated testing
+- [ ] Security audit
+
+- [x] Observability
+  - [x] Monitoring
+  - [x] Logging
+  - [x] Alerting
+
+- [x] Only use open-source technologies (except external managed services in `./external`)
+- [ ] Backup solution (3 copies, 2 seperate devices, 1 offsite)
+- [ ] Define [SLOs](https://en.wikipedia.org/wiki/Service-level_objective):
+  - [ ] 70% availability (might break in the weekend due to new experimentation)
+
+  - [x] Bare-metal OS rolling upgrade
+  - [x] Kubernetes version rolling upgrade
+  - [x] Application version upgrade
+  - [ ] Encrypted backups
+  - [ ] Secrets rotation
+  - [x] Self healing
+- [ ] Secure by default
+  - [ ] SELinux
+  - [ ] Network policies
+- [ ] Static code analysis
+- [ ] Chaos testing
+- [x] Minimal dependency on external services
+- [ ] Complete documentation
+  - [x] Diagram as code
+  - [x] Book (this book)
+  - [ ] Walkthrough tutorial and feature demo (video)
+- [x] Configuration script for new users
+- [ ] More dashboards and alert rules
+- [ ] SLOs:
+  - [ ] 99,9% availability (less than 9 hours of downtime per year)
+  - [ ] 99,99% data durability
+- [ ] Clear upgrade path
+- [ ] Additional applications
+  - [ ] Matrix with bridges
+  - [ ] VPN server
+  - [ ] PeerTube
+  - [x] Blog
+  - [ ] [Development dashboard](https://github.com/khuedoan/homelab-backstage)
+
+### Make it fast
+
+Speed however, is a consequence, rather than a true goal.
+
+- [ ] Fully *automatic*, not just *automated*
 
 ## License
 
@@ -148,13 +175,14 @@ This project is dual-licensed under:
 
 Apache-2.0
 MPL-2.0
+
 See the LICENSE files for details.
 
 ## Acknowledgments
 
-Scott Stuff for inspiration regarding Unifi, Netbox, and Pulumi integration.
-The Pulumi community for excellent tooling.
-The Netbox Labs team for robust inventory management.
+- [README Template](https://github.com/othneildrew/Best-README-Template)
+- [Khue's Homelab](https://github.com/khuedoan/homelab)
+- [Experiments with UniFi, Netbox, and Pulumi](https://scottstuff.net/posts/2024/11/18/unifi-netbox-and-pulumi/)
 
 ## Contributors
 

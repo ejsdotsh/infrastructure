@@ -3,10 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Machine definitions.
-# Each entry provisions a compute instance on the specified provider.
-# The 'provider' field determines which cloud provider to use.
 
-- name: linode01
+- role: web
+  provider: linode
+  count: 1
+  size: xs
+  region: us-west
+
+- name: web01-dfw01
   provider: linode
   region: us-central
   type: g6-nanode-1
