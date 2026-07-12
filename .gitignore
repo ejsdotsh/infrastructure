@@ -10,6 +10,10 @@
 !/.gitignore
 !/.gitkeep
 
+!pixi.*
+
+!/.woodpecker/*.yml
+
 !LICENSES/*.txt
 !VERSION
 !Makefile
@@ -19,22 +23,21 @@
 # one document directory to consolidate them all
 !docs/**/*.md
 
-# go
-!go.sum
-!go.sum.license
-!go.mod
-
 # cue
 !cue.mod
 !*.cue
 
-# track
-!*.yaml
-!*.go
+# cloud
+!cloud/*.yaml
+
+# k3s
+!k3s/manifests/
+
+# nornir
+!nornir/**/*.py
 
 # scripts
-!*.sh
-!scripts/opnsense.py
+!scripts/*.sh
 
 # but not these files or (sub)directories
 !*/
@@ -44,6 +47,11 @@
 venv/
 .env
 **/.terraform/**
+# age private key
+*.key
+age.key
+.decrypted/
+secrets/age.key
 
 # ignore experimentation and in-progress development
 exp/
@@ -51,3 +59,7 @@ exp/
 
 # no logs
 logs/
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
