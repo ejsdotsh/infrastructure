@@ -2,51 +2,18 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-# modified Allowlisting gitignore
-# Ignore everything
-*
-
-!/.dockerignore
-!/.gitignore
-!/.gitkeep
-
-!pixi.*
-
-!/.woodpecker/*.yml
-
-!LICENSES/*.txt
-!VERSION
-!Makefile
-
-!README.md
-
-# one document directory to consolidate them all
-!docs/**/*.md
-
-# cue
-!cue.mod
-!*.cue
-
-# cloud
-!cloud/*.yaml
-
-# k3s
-!k3s/manifests/
-
-# nornir
-!nornir/**/*.py
-
-# scripts
-!scripts/*.sh
-
-# but not these files or (sub)directories
-!*/
+# TODO migrate/merge repo history
+blog/
+website/
 
 # explicitly ignore
 .venv/
 venv/
+__pycache__/
 .env
+.envrc
 **/.terraform/**
+.tofu/state/**
 # age private key
 *.key
 age.key
@@ -59,7 +26,3 @@ exp/
 
 # no logs
 logs/
-
-# pixi environments
-.pixi/*
-!.pixi/config.toml
