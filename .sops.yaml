@@ -1,5 +1,22 @@
+# SPDX-FileCopyrightText: 2026 e.j. sahala <git@ejs.sh>
+# SPDX-License-Identifier: Apache-2.0
 ---
+# The public age recipient that may decrypt.
+age_recipient: age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp
+
 creation_rules:
+  # The service-account vault (ssh keypair, svc creds).
+  - path_regex: ^vault\.sops\.ya?ml$
+    age:
+      - age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp
+
+  # Per-domain / per-resource secret files. Everything under secrets/ is
+  # encrypted; nothing here is ever committed in plaintext.
+  - path_regex: ^secrets/.*\.sops\.ya?ml$
+    age:
+      - age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp
+
+  # Catch-all for any other *.sops.yaml dropped anywhere in the tree.
   - path_regex: \.sops\.ya?ml$
-    age: 
-        age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp
+    age:
+      - age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp
