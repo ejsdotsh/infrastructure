@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 e.j. sahala <git@ejs.sh>
-# SPDX-License-Identifier: Apache-2.0
 ---
 # The public age recipient that may decrypt.
 age_recipient: age1ymd7pp47w46gw8jwwugtzhyt8yfpz3e38wn2ng5ggy6vpm3zrqks347ufp

@@ -1,28 +1,59 @@
-# SPDX-FileCopyrightText: 2025 e.j. sahala <ej@saha.la>
+# SPDX-FileCopyrightText: 2020-Present j. e.j. sahala <jejs@sahala.org>
 #
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MPL-2.0
 
-# TODO migrate/merge repo history
-blog/
-website/
+# modified Allowlisting gitignore
+# Ignore everything
+*
 
-# explicitly ignore
+!/.gitignore
+!/.gitkeep
+
+# licensing
+!LICENSE
+!LICENSES/*.txt
+!REUSE.toml
+
+# build and versioning
+!BUILD.dawn
+!dawn.toml
+!VERSION
+
+!README.md
+# one document directory to consolidate them all
+!docs/**/*.md
+
+# Go and Hugo
+!go.sum
+!go.mod
+!go.work
+
+# CUE
+!configs/**/*.cue
+!schemas/**/*.cue
+
+# SOPS/age encrypted data
+!.sops.yaml
+!vault.sops.yml
+
+# but not these files or (sub)directories
+!*/
+
+# TODO migrate/merge website and blog repo history; update build
+## explictly ignore for now
+content/
+
+## explicitly ignore
 .venv/
 venv/
-__pycache__/
 .env
-.envrc
-**/.terraform/**
-.tofu/state/**
-# age private key
-*.key
-age.key
-.decrypted/
-secrets/age.key
 
-# ignore experimentation and in-progress development
-exp/
-.exp/
+## ignore experimentation and in-progress development
+.exp/**
+exp/**
 
-# no logs
+## no pyc
+__pycache__/
+
+## no logs
 logs/
