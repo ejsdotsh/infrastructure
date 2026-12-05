@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2025-present j. e.j. sahala <jejs@sahala.org>
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Export an Ansible-compatible inventory file
+inventory_sources = glob(["configs/**/*", "schemas/**/*"])
+
+
+@target(sources=inventory_sources, generates=["export/inventory.json"], default=True)
+def asb_inventory():
+    sh.exec("cue export -e asb schemas/asb.cue > export/inventory.json")

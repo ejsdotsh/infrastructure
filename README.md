@@ -1,57 +1,88 @@
-<!--
-SPDX-FileCopyrightText: 2025 e.j. sahala <ej@saha.la>
-
-SPDX-License-Identifier: Apache-2.0
--->
-
 # Reanimating My Personal Infrastructure...as Code
 
-This is the repository for rewriting the 20+ years of ad-hoc scripts and automation used to manage my personal
-infrastructure. The overall goals for this project are to:
+<!-- [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](...) -->
+[![Documentation](https://img.shields.io/badge/docs-read-green)](./docs/)
+<!-- [![REUSE Compliance](https://img.shields.io/reuse/compliance/github.com/ejsdotsh/infrastructure)](./LICENSES/) -->
 
-- Replace (or at least significantly reduce) my *click-ops* (having to 'click' in a graphical/web UI) with a
-  model-driven and GitOps-like workflow
-- Implement comprehensive observability, monitoring, testing, and alerting
-- Learn and improve my knowledge
+> Rewriting 20+ years of ad-hoc scripts and click-ops into a declarative, closed-loop workflow for managing my personal infrastructure.
 
-Following the maxim, *"Make it work; Make it right; Make it fast"*, the first major milestone is a monolithic Pulumi
-program, where a single `pulumi up` command ensures that my existing cloud (DNS, web, etc.) and NAS resources are
-provisioned and configured. For simplicity, I will initially use Pulumi's ESC and cloud for configuration data and
-resource state. The second major milestone will be programmatic management of infrastructure secrets with 1Password and
-implementation and integration of Netbox as the source-of-truth for inventory and configuration data.
+From [Designing Network Automation at Scale](https://designingnetworkautomation.com/), this repo is my [intent](https://designingnetworkautomation.com/series/part1-rethinking-networking-with-automation/03-architectural-thinking/):
 
-I decided to use [Pulumi](https://www.pulumi.com/) for provisioning so I wouldn't have to use HCL. As a
-configuration language (and API?), I find that HCL is...strongly opinionated... in ways that I would prefer to avoid, and
-I think [Nickel Lang](https://nickel-lang.org/) or [CUE](https://cuelang.org) are preferable for defining configuration.
-Although both Typescript and Python are more-featureful with Pulumi, for this project, I am using [Go](https://go.dev/)
-with some CUE for validation. This is both to reduce the number of programming languages/tool-chains in the build
-pipeline, as well as to minimize the number of new things to learn simultaneously.
+> ... the logic to handle and the persistence layer to store the desired state ...
 
-## My Personal Infrastructure
+## Built With
 
-Essentially, if there is a reliable and programmatic way to manage it, then it is in scope. This includes both my home
-network/lab, and the various *aaS providers for DNS, websites, email, and such. The *reanimation* of my infrastructure
-will include:
+CUE is used to define the intent and configuration for my infrastructure. Markdown is used for the content. The CUE
+materializes (exports) to JSON consumable by both [ejsb](https://github.com/ejsdotsh/ejsb) (Pulumi Automation API) and
+by [asb](https://github.com/ejsdotsh/asb) (`ansible-inventory --list` via its `asb.py` dynamic inventory plugin).
 
-- Replacing my existing webserver and websites
-- Implementation and integration of 1Password for secrets management
-- Defining models for all managed infrastructure components
-- Implementing and integrating Netbox as the source-of-truth
-- Rebuilding my NAS/application server
-- Monitoring, observability, and dashboards
-- Rebuilding [Octopik3s](https://github.com/ejsdotsh/octopik3s)
+**future** Website and blog content is written in Markdown (using Helix and/or Obsidian), rendered using Hugo, and
+pushed to my webserver (replacing Github Actions).
 
-### Infrastructure Components
+## Repository Structure
 
-My infrastructure *"tech stack"* currently consists of:
+```text
+infrastructure/
+├── configs
+│   ├── asb.cue
+│   ├── globals.cue
+│   └── nodes
+├── content
+│   ├── blog
+│   │   ├── content
+│   │   │   └── blog
+│   │   └── static
+│   │       ├── favicons
+│   │       └── images
+│   └── website
+│       ├── content
+│       │   ├── categories
+│       │   ├── projects
+│       │   └── tags
+│       ├── data
+│       └── static
+│           ├── favicons
+│           └── images
+├── .gitignore
+├── cue.mod
+├── docs
+├── export
+├── LICENSES
+├── schemas
+│   └── infra.cue
+├── .sops.yaml
+├── README.md
+└── vault.sops.yml
+```
 
-- [Digital Ocean](https://www.digitalocean.com/)
-- [Linode](https://www.linode.com/)
-- [Alpine Linux](https://alpinelinux.org/)
-- [Raspberry Pi](https://www.raspberrypi.com/)
-- [OPNsense](https://opnsense.org/)
-- [Debian](https://www.debian.org/)
-- [Netbox](https://netboxlabs.com/)
-- TP-Link [Omada Controller](https://github.com/mbentley/docker-omada-controller)
-- TP-Link EAP660 HD(US) v1.0
-- Juniper EX2200-C12T-2G
+## Usage
+
+### Prerequisites
+
+* [pgavlin/dawn](https://github.com/pgavlin/dawn) as the polyglot build system
+* CUE for intent validation and exporting the configuration
+* The `age` private key for SOPS decryption
+* Hugo for static site generation (future)
+* REUSE for license verification
+
+```sh
+reuse lint
+
+dawn
+```
+
+## License
+
+This project uses [REUSE](https://reuse.software/) to manage multiple licenses:
+
+* [![MPL-2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](./LICENSES/MPL-2.0.txt)
+* [![Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSES/Apache-2.0.txt)
+* [![CC BY-SA 4.0](https://img.shields.io/badge/License-CC--4.0--BY--SA-lightgrey)](./LICENSES/CC-BY-SA-4.0.txt)
+
+See [LICENSES](./LICENSES/) for details.
+
+## Acknowledgments
+
+* [README Template](https://github.com/othneildrew/Best-README-Template)
+
+Made with ❤️ by [j. e.j. sahala](https://ej.saha.la)

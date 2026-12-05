@@ -1,53 +1,59 @@
-# SPDX-FileCopyrightText: 2025 e.j. sahala <ej@saha.la>
+# SPDX-FileCopyrightText: 2020-Present j. e.j. sahala <jejs@sahala.org>
 #
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MPL-2.0
 
 # modified Allowlisting gitignore
 # Ignore everything
 *
 
-!/.dockerignore
 !/.gitignore
 !/.gitkeep
 
+# licensing
+!LICENSE
 !LICENSES/*.txt
+!REUSE.toml
+
+# build and versioning
+!BUILD.dawn
+!dawn.toml
 !VERSION
-!Makefile
 
 !README.md
-
 # one document directory to consolidate them all
 !docs/**/*.md
 
-# go
+# Go and Hugo
 !go.sum
-!go.sum.license
 !go.mod
+!go.work
 
-# cue
-!cue.mod
-!*.cue
+# CUE
+!configs/**/*.cue
+!schemas/**/*.cue
 
-# track
-!*.yaml
-!*.go
-
-# scripts
-!*.sh
-!scripts/opnsense.py
+# SOPS/age encrypted data
+!.sops.yaml
+!vault.sops.yml
 
 # but not these files or (sub)directories
 !*/
 
-# explicitly ignore
+# TODO migrate/merge website and blog repo history; update build
+## explictly ignore for now
+content/
+
+## explicitly ignore
 .venv/
 venv/
 .env
-**/.terraform/**
 
-# ignore experimentation and in-progress development
-exp/
-.exp/
+## ignore experimentation and in-progress development
+.exp/**
+exp/**
 
-# no logs
+## no pyc
+__pycache__/
+
+## no logs
 logs/
