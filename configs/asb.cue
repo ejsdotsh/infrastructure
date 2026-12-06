@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
-package schemas
+package configs
 
 import (
 	"encoding/json"

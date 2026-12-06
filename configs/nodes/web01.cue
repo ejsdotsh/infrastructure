@@ -4,8 +4,18 @@
 
 package nodes
 
-web01: {
-	name:   "herd"
-	status: "active"
-	role:   "web"
+import (
+	"github.com/ejsdotsh/infrastructure/schemas"
+)
+
+web01: schemas.#Node & {
+	name:          "herd01"
+	status:        "active"
+	role:          "web"
+	type:          "virtual"
+	platform:      "debian"
+	os_version:    13
+	login_message: schemas.#LoginMessage
+	provider:      "do"
+	// ansible_user: svc_account_user
 }
