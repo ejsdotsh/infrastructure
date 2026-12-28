@@ -1,0 +1,20 @@
+version = 1
+
+# Default, permissive per-file license for code + config + scripts
+[[annotations]]
+path = [
+  ".sops.yaml",
+  "vault.sops.yml",
+  "go.work",
+  "go.sum",
+]
+SPDX-FileCopyrightText = "2025-present, j. e.j. sahala <jejs@sahala.org>"
+SPDX-License-Identifier = "MPL-2.0"
+
+# Documentation
+[[annotations]]
+path = ["docs/**", "README.md"]
+SPDX-FileCopyrightText = "2025-present, j. e.j. sahala <jejs@sahala.org>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Third-party keeps original copyright
