@@ -5,17 +5,17 @@
 package nodes
 
 import (
-	"github.com/ejsdotsh/infrastructure/schemas"
+	"github.com/ejsdotsh/infrastructure/schemas/v1"
 )
 
-web01: schemas.#Node & {
+web01: v1.#Node & {
 	name:          "herd01"
-	status:        "active"
-	role:          "web"
+	status:        "planning"
+	role:          "uvw"
 	type:          "virtual"
-	platform:      "debian"
+	os_name:       "debian"
 	os_version:    13
-	login_message: schemas.#LoginMessage
+	login_message: v1.#LoginMessage
 	provider:      "do"
-	// ansible_user: svc_account_user
+	mgmt_ip4:      "173.255.192.93"
 }
