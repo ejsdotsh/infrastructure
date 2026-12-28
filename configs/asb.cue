@@ -19,19 +19,60 @@ asb_data: {
 	"_meta": {
 		hostvars: {
 			for h, n in nodes {
-				"\(h)": n
+				"\(h)": n & {
+					// Add Ansible-specific variables
+					ansible_host:                 n.mgmt_ip4 // || n.mgmt_ip6
+					ansible_ssh_private_key_file: "{{ vault_ssh_key }}"
+					ansible_username:             "{{ vault_ansible_user }}"
+				}
 			}
 		}
 	}
+
+	// groups are manually mapped, for now
 	groups: {
-		for g in ["all", "fw", "nas", "sw", "wap", "web", "ws"] {
-			"\(g)": [
-				for h, n in nodes
-				if n.status != "decommissioned" && (g == "all" || n.role == g) {
-					n.name
-				}
-			]
-		}
+		"all": [
+			for h, n in nodes
+			if n.status != "decommissioned" {
+				n.name
+			}
+		]
+		"fw": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "ufw" {
+				n.name
+			}
+		]
+		"nas": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "upn" {
+				n.name
+			}
+		]
+		"sw": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "usw" {
+				n.name
+			}
+		]
+		"wap": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "uap" {
+				n.name
+			}
+		]
+		"web": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "uvw" {
+				n.name
+			}
+		]
+		"ws": [
+			for h, n in nodes
+			if n.status != "decommissioned" && n.role == "upg" {
+				n.name
+			}
+		]
 	}
 }
 

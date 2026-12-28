@@ -1,20 +1,19 @@
-# Reanimating My Personal Infrastructure...as Code
-
-<!-- [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](...) -->
-[![Documentation](https://img.shields.io/badge/docs-read-green)](./docs/)
-<!-- [![REUSE Compliance](https://img.shields.io/reuse/compliance/github.com/ejsdotsh/infrastructure)](./LICENSES/) -->
+# CUE Infrastructure Intent
 
 > Rewriting 20+ years of ad-hoc scripts and click-ops into a declarative, closed-loop workflow for managing my personal infrastructure.
 
-From [Designing Network Automation at Scale](https://designingnetworkautomation.com/), this repo is my [intent](https://designingnetworkautomation.com/series/part1-rethinking-networking-with-automation/03-architectural-thinking/):
+From [Designing Network Automation at Scale](https://designingnetworkautomation.com/), this repo holds my [intent](https://designingnetworkautomation.com/series/part1-rethinking-networking-with-automation/03-architectural-thinking/):
 
 > ... the logic to handle and the persistence layer to store the desired state ...
+
+[![Documentation](https://img.shields.io/badge/docs-read-green)](./docs/)
 
 ## Built With
 
 CUE is used to define the intent and configuration for my infrastructure. Markdown is used for the content. The CUE
-materializes (exports) to JSON consumable by both [ejsb](https://github.com/ejsdotsh/ejsb) (Pulumi Automation API) and
-by [asb](https://github.com/ejsdotsh/asb) (`ansible-inventory --list` via its `asb.py` dynamic inventory plugin).
+materializes (exports) to JSON consumable by Ansible, [asb](https://github.com/ejsdotsh/asb).
+
+**future** [ejsb](https://github.com/ejsdotsh/ejsb) (Pulumi Automation API)
 
 **future** Website and blog content is written in Markdown (using Helix and/or Obsidian), rendered using Hugo, and
 pushed to my webserver (replacing Github Actions).
@@ -68,7 +67,7 @@ infrastructure/
 ```sh
 reuse lint
 
-dawn
+dawn build //:asb
 ```
 
 ## License
