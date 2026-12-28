@@ -17,5 +17,5 @@ web01: v1.#Node & {
 	os_version:    13
 	login_message: v1.#LoginMessage
 	provider:      "do"
-	mgmt_ip4:      "173.255.192.93"
+	mgmt_ip4:      ""
 }
